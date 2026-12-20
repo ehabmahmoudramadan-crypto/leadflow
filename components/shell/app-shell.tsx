@@ -16,19 +16,15 @@ import {
   Settings,
   Menu,
   X,
-  CircleHelp,
   LogOut,
   UserRound,
-  RotateCcw,
   ChevronDown,
-  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDemo } from '@/lib/store';
 import { cn, initials } from '@/lib/utils';
 import { Logo } from '@/components/logo';
 import { GlobalSearch } from '@/components/shell/global-search';
-import { NotificationsButton } from '@/components/shell/notifications';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -108,22 +104,6 @@ function SidebarFooter() {
   const me = state.members.find((m) => m.id === profile?.id) ?? state.members[0];
   return (
     <div className="border-t border-slate-100 p-3">
-      <div className="mb-2 rounded-lg bg-gradient-to-br from-navy-800 to-primary p-3 text-white">
-        <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wide text-white/70">
-          <Sparkles className="h-3 w-3" /> {state.settings.plan} plan
-        </div>
-        <p className="mt-1 text-[11px] leading-relaxed text-white/80">
-          {state.settings.plan === 'Growth' ? '4 seats left this cycle' : 'Manage your plan in Settings'}
-        </p>
-        <div className="mt-2 flex items-center gap-3">
-          <Link href="/settings" className="text-[11px] font-semibold text-white underline-offset-2 hover:underline">
-            Manage plan →
-          </Link>
-          <Link href="/pricing" className="text-[11px] text-white/70 underline-offset-2 hover:text-white hover:underline">
-            Pricing
-          </Link>
-        </div>
-      </div>
       <div className="flex items-center gap-2 rounded-lg px-1 py-1.5">
         <Avatar className="h-7 w-7">
           <AvatarFallback style={{ backgroundColor: me?.color ?? '#2563EB' }}>{initials(me?.name ?? 'LF')}</AvatarFallback>
@@ -138,7 +118,7 @@ function SidebarFooter() {
 }
 
 function AccountMenu() {
-  const { resetDemo, profile, signOut } = useDemo();
+  const { profile, signOut } = useDemo();
   const router = useRouter();
   const name = profile?.name ?? 'Account';
   const email = profile?.email ?? '';
@@ -165,14 +145,6 @@ function AccountMenu() {
           <Link href="/team">
             <UsersRound className="h-3.5 w-3.5" /> Team & roles
           </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onSelect={() => {
-            resetDemo();
-            toast.success('Demo data reset', { description: 'Every lead, task and rule is back to the original seed.' });
-          }}
-        >
-          <RotateCcw className="h-3.5 w-3.5" /> Reset demo data
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -265,21 +237,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <GlobalSearch />
           </div>
           <div className="flex flex-1 items-center justify-end gap-1 sm:flex-none">
-            {profile?.email === (process.env.NEXT_PUBLIC_DEMO_EMAIL ?? 'demo@leadflow.app') ? (
-              <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-warning/30 bg-warning-50 px-2.5 py-1 text-[10px] font-medium text-warning-600 md:flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-warning" /> Shared demo sandbox
-              </span>
-            ) : (
-              <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-accent/30 bg-accent-50 px-2.5 py-1 text-[10px] font-medium text-accent-600 md:flex">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Live data · Supabase
-              </span>
-            )}
-            <Button variant="ghost" size="icon" asChild aria-label="Help">
-              <Link href="/integrations">
-                <CircleHelp className="h-[18px] w-[18px]" />
-              </Link>
-            </Button>
-            <NotificationsButton />
             <AccountMenu />
           </div>
         </header>
