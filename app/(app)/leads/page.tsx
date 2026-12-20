@@ -35,7 +35,7 @@ const stageTone: Record<Stage, 'default' | 'navy' | 'accent' | 'warning' | 'succ
 const PAGE_SIZE = 10;
 
 export default function LeadsPage() {
-  const { state, scoreFor, addLead, stageLabel } = useDemo();
+  const { state, scoreFor, addLead, findDuplicate, stageLabel } = useDemo();
   const loading = !useDemoReady();
   const [query, setQuery] = React.useState('');
   const [stage, setStage] = React.useState<'all' | Stage>('all');
@@ -104,10 +104,17 @@ export default function LeadsPage() {
       const lines = text.split(/\r?\n/).filter(Boolean);
       const rows = lines.slice(1).map((line) => line.split(','));
       let added = 0;
-      rows.slice(0, 8).forEach((cols, i) => {
+      let skipped = 0;
+      rows.slice(0, 500).forEach((cols, i) => {
         const name = (cols[0] ?? '').replace(/"/g, '').trim();
         const company = (cols[1] ?? '').replace(/"/g, '').trim();
         if (!name || !company) return;
+        const email = (cols[2] ?? '').replace(/"/g, '').trim();
+        const phone = (cols[3] ?? '').replace(/"/g, '').trim();
+        if (state.settings.duplicateCheck && findDuplicate({ email, phone })) {
+          skipped += 1;
+          return;
+        }
         addLead({
           name,
           company,
@@ -123,9 +130,17 @@ export default function LeadsPage() {
         added += 1;
       });
       if (added) setPage(1);
+      if (!added && skipped) {
+        toast.error(`Skipped ${skipped} duplicate ${skipped === 1 ? 'row' : 'rows'}`, {
+          description: 'Every row in that file matches a lead already in the pipeline by email or phone.',
+        });
+        return;
+      }
       toast.success(added ? `Imported ${added} leads` : 'No rows found', {
         description: added
-          ? 'They are in the New Lead stage with source Excel import.'
+          ? skipped
+            ? `They are in the New Lead stage with source Excel import. ${skipped} duplicate ${skipped === 1 ? 'row was' : 'rows were'} skipped.`
+            : 'They are in the New Lead stage with source Excel import.'
           : 'Check the CSV header: name, company, email, phone, value, interest.',
       });
     };

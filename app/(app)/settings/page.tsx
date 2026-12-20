@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { toast } from 'sonner';
-import { Building2, CreditCard, GripVertical, RotateCcw, Save, Settings2, Sparkles } from 'lucide-react';
+import { Building2, GripVertical, Save, Settings2 } from 'lucide-react';
 import { useDemo } from '@/lib/store';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
@@ -15,14 +15,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { STAGES } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const PLANS = [
-  { name: 'Starter' as const, price: 'EGP 1,900', seats: '3 seats', features: ['1,000 leads', 'Pipeline & tasks', 'Email support'] },
-  { name: 'Growth' as const, price: 'EGP 4,500', seats: '10 seats', features: ['25,000 leads', 'Automation rules', 'Reports & audit log', 'WhatsApp templates'] },
-  { name: 'Scale' as const, price: 'EGP 9,900', seats: 'Unlimited', features: ['Unlimited leads', 'Custom roles', 'API & webhooks', 'Priority support'] },
-];
-
 export default function SettingsPage() {
-  const { state, updateSettings, resetDemo, seedDemo } = useDemo();
+  const { state, updateSettings } = useDemo();
   const s = state.settings;
   const [company, setCompany] = React.useState(s.company);
   const [industry, setIndustry] = React.useState(s.industry);
@@ -41,7 +35,7 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader title="Settings" description="Company profile, pipeline stages, notifications and the plan you are on." />
+      <PageHeader title="Settings" description="Company profile, pipeline stages and notifications." />
 
       <Tabs defaultValue="company">
         <TabsList className="flex-wrap">
@@ -52,9 +46,6 @@ export default function SettingsPage() {
             <Settings2 className="h-3 w-3" /> Pipeline
           </TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="billing">
-            <CreditCard className="h-3 w-3" /> Plan & billing
-          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="company" className="space-y-4">
@@ -153,10 +144,33 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[12px] font-medium text-navy-800">Accept website form leads</p>
-                  <p className="text-[11px] text-slate-500">Forms post to the webhook in Integrations</p>
+                  <p className="text-[11px] text-slate-500">Submissions create a lead in the New Lead stage with source Website form</p>
                 </div>
                 <Switch checked={s.websiteForm} onCheckedChange={(v) => updateSettings({ websiteForm: v })} />
               </div>
+              {s.formKey && (
+                <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+                  <p className="text-[11px] font-medium text-navy-800">Your public form link</p>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <code className="min-w-0 flex-1 truncate rounded bg-white px-2 py-1.5 text-[11px] text-slate-600">
+                      {`${typeof window !== 'undefined' ? window.location.origin : ''}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/form/?k=${s.formKey}`}
+                    </code>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+                        const url = `${window.location.origin}${base}/form/?k=${s.formKey}`;
+                        void navigator.clipboard.writeText(url);
+                        toast.success('Form link copied');
+                      }}
+                    >
+                      Copy
+                    </Button>
+                  </div>
+                  <p className="mt-1.5 text-[11px] text-slate-500">Paste it on your site. Every submission lands in Leads.</p>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[12px] font-medium text-navy-800">Duplicate detection</p>
@@ -232,75 +246,6 @@ export default function SettingsPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="billing" className="space-y-4">
-          <div className="grid gap-3 lg:grid-cols-3">
-            {PLANS.map((plan) => {
-              const current = s.plan === plan.name;
-              return (
-                <Card key={plan.name} className={cn('flex flex-col p-4', current && 'border-primary/40 ring-1 ring-primary/20')}>
-                  <div className="flex items-center justify-between">
-                    <p className="text-[13px] font-semibold text-navy-800">{plan.name}</p>
-                    {current && <Badge variant="default">Current</Badge>}
-                  </div>
-                  <p className="mt-1 text-lg font-semibold text-navy-800">{plan.price}<span className="text-[11px] font-normal text-slate-500">/mo</span></p>
-                  <p className="text-[11px] text-slate-500">{plan.seats}</p>
-                  <ul className="mt-2 flex-1 space-y-1">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-1.5 text-[11px] text-slate-600">
-                        <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-accent-600" /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    size="sm"
-                    variant={current ? 'outline' : 'default'}
-                    className="mt-3"
-                    disabled={current}
-                    onClick={() => {
-                      updateSettings({ plan: plan.name });
-                      toast.success(`Switched to ${plan.name}`, { description: 'No card is charged on any plan during the pilot.' });
-                    }}
-                  >
-                    {current ? 'Current plan' : `Switch to ${plan.name}`}
-                  </Button>
-                </Card>
-              );
-            })}
-          </div>
-
-          <Card className="border-danger/30">
-            <CardHeader>
-              <CardTitle className="text-danger">Demo data</CardTitle>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Everything you change is saved to your organisation's database. Resetting puts back the original 36 leads, tasks, rules and team.
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  onClick={async () => {
-                    const { error, inserted } = await seedDemo();
-                    if (error) toast.error('Could not load the demo data', { description: error });
-                    else toast.success(`Loaded ${inserted} demo leads`, { description: 'Activities, tasks and audit entries came with them.' });
-                  }}
-                >
-                  <Sparkles className="h-3.5 w-3.5" /> Load demo data
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    resetDemo();
-                    toast.success('Leads cleared', { description: 'Every lead, activity and task in this organisation was deleted.' });
-                  }}
-                >
-                  <RotateCcw className="h-3.5 w-3.5" /> Clear all leads
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
       </Tabs>
     </div>
   );

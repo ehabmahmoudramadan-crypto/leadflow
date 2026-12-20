@@ -64,6 +64,7 @@ type DemoContextValue = {
   seedDemo: () => Promise<{ error: string | null; inserted: number }>;
   reload: () => Promise<void>;
   addLead: (input: NewLeadInput) => Lead;
+  findDuplicate: (input: { email?: string; phone?: string }, excludeId?: string) => Lead | null;
   updateLead: (id: string, patch: Partial<Lead>) => void;
   moveStage: (id: string, stage: Stage, lostReason?: string) => void;
   addActivity: (leadId: string, type: ActivityType, title: string, body?: string) => void;
@@ -263,6 +264,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
           timezone: org?.timezone ?? 'Africa/Cairo',
           plan: (org?.plan as CompanySettings['plan']) ?? 'Growth',
           websiteForm: org?.website_form ?? true,
+          formKey: (org?.public_form_key as string | undefined) ?? undefined,
           duplicateCheck: org?.duplicate_check ?? true,
           roundRobin: org?.round_robin ?? true,
           slaHours: org?.sla_hours ?? 24,
@@ -373,6 +375,18 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       },
       reload: async () => loadWorkspace(session),
 
+      findDuplicate: (input, excludeId) => {
+        const email = (input.email ?? '').trim().toLowerCase();
+        const phone = (input.phone ?? '').replace(/[^0-9]/g, '');
+        return (
+          state.leads.find(
+            (l) =>
+              l.id !== excludeId &&
+              ((email.length > 3 && (l.email ?? '').trim().toLowerCase() === email) ||
+                (phone.length >= 7 && (l.phone ?? '').replace(/[^0-9]/g, '') === phone)),
+          ) ?? null
+        );
+      },
       addLead: (input) => {
         const lead: Lead = {
           id: uid(),

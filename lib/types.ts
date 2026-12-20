@@ -123,6 +123,7 @@ export interface CompanySettings {
   timezone: string;
   plan: 'Starter' | 'Growth' | 'Scale';
   websiteForm: boolean;
+  formKey?: string;
   duplicateCheck: boolean;
   roundRobin: boolean;
   slaHours: number;

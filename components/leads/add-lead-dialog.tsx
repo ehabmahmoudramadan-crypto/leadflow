@@ -55,6 +55,14 @@ export function AddLeadDialog({ trigger }: { trigger: React.ReactNode }) {
       toast.error('Name and company are required');
       return;
     }
+    if (state.settings.duplicateCheck && duplicate) {
+      toast.error('That lead already exists', {
+        description: `${duplicate.name} at ${duplicate.company} already has this ${
+          duplicate.email.toLowerCase() === form.email.trim().toLowerCase() ? 'email' : 'phone'
+        }. Open that lead, or turn off duplicate detection in Settings to add it anyway.`,
+      });
+      return;
+    }
     const lead = addLead({
       name: form.name.trim(),
       company: form.company.trim(),
