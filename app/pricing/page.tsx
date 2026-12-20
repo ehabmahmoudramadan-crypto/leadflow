@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Star } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -132,7 +132,7 @@ export default function PricingPage() {
               >
                 {plan.popular && (
                   <Badge variant="default" className="absolute -top-2.5 left-6 gap-1">
-                    <Sparkles className="h-3 w-3" /> Most popular
+                    <Star className="h-3 w-3" /> Most popular
                   </Badge>
                 )}
                 <div className="flex items-baseline justify-between">

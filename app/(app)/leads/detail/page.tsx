@@ -19,7 +19,7 @@ import {
   Phone,
   Plus,
   Send,
-  Sparkles,
+  Gauge,
   Tag,
   User,
 } from 'lucide-react';
@@ -211,7 +211,7 @@ function LeadDetail() {
             <CardHeader className="flex-row items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-warning-600" /> Smart lead score
+                  <Gauge className="h-3.5 w-3.5 text-warning-600" /> Smart lead score
                 </CardTitle>
                 <p className="mt-0.5 text-xs text-slate-500">Every point comes from something on the record, not a black box</p>
               </div>

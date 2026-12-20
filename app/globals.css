@@ -18,7 +18,7 @@
     --danger: #DC2626;
 
     --font-inter: 'Inter';
-    --font-heading: 'Manrope';
+    --font-heading: var(--font-geist-sans);
     --font-arabic: 'IBM Plex Sans Arabic';
     --font-arabic-heading: 'Alexandria';
   }

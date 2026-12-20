@@ -24,7 +24,6 @@ import {
   CircleDollarSign,
   Flame,
   Plus,
-  Sparkles,
   Target,
   TrendingUp,
   UserPlus,
@@ -168,7 +167,7 @@ export default function DashboardPage() {
           <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary">
-                <Sparkles className="h-5 w-5" />
+                <UserPlus className="h-5 w-5" />
               </span>
               <div>
                 <h2 className="text-[15px] font-semibold text-navy-800">Your workspace is ready. Let us put something in it.</h2>

@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
-import { ArrowRight, Clock, Copy, Plus, Sparkles, Trash2, Users, Zap } from 'lucide-react';
+import { ArrowRight, Clock, Copy, Lightbulb, Plus, Trash2, Users, Zap } from 'lucide-react';
 import { useDemo, useDemoReady } from '@/lib/store';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
@@ -225,7 +225,7 @@ export default function AutomationPage() {
           <Card className="border-primary/30 bg-gradient-to-br from-primary-50 to-white">
             <CardContent className="p-4">
               <p className="flex items-center gap-1.5 text-[12px] font-semibold text-navy-800">
-                <Sparkles className="h-3.5 w-3.5 text-primary" /> Suggested next rule
+                <Lightbulb className="h-3.5 w-3.5 text-primary" /> Suggested next rule
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
                 {state.leads.filter((l) => l.stage === 'proposal').length} proposals are open. A rule that nudges the agent after 3 quiet days usually
