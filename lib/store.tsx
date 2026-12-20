@@ -269,6 +269,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
           roundRobin: org?.round_robin ?? true,
           slaHours: org?.sla_hours ?? 24,
           stageLabels: (org?.stage_labels as Record<string, string>) ?? {},
+          demo: Boolean(org?.demo),
         },
         onboarded: Boolean(org),
         activities,

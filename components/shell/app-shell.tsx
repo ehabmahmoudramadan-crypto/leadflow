@@ -160,6 +160,31 @@ function AccountMenu() {
   );
 }
 
+function WorkspaceCard() {
+  const { state } = useDemo();
+  const s = state.settings;
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2">
+      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[10px] font-bold text-navy-800 shadow-sm">
+        {s.company.slice(0, 2).toUpperCase()}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <p className="truncate text-[12px] font-medium text-navy-800">{s.company} workspace</p>
+          {s.demo && (
+            <span className="shrink-0 rounded border border-warning-100 bg-warning-50 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-warning-600">
+              Demo
+            </span>
+          )}
+        </div>
+        <p className="truncate text-[10px] capitalize text-slate-500">
+          {s.industry} · {s.size} people
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const { state, session, ready, profile } = useDemo();
@@ -183,15 +208,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
         <div className="mb-2 px-3">
-          <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white text-[10px] font-bold text-navy-800 shadow-sm">
-              {state.settings.company.slice(0, 2).toUpperCase()}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[12px] font-medium text-navy-800">{state.settings.company} workspace</p>
-              <p className="truncate text-[10px] capitalize text-slate-500">{state.settings.industry} · {state.settings.size} people</p>
-            </div>
-          </div>
+          <WorkspaceCard />
         </div>
         <NavList />
         <SidebarFooter />
@@ -220,6 +237,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Button variant="ghost" size="icon-sm" onClick={() => setMobileOpen(false)} aria-label="Close menu">
                   <X className="h-4 w-4" />
                 </Button>
+              </div>
+              <div className="px-3 pb-1">
+                <WorkspaceCard />
               </div>
               <NavList onNavigate={() => setMobileOpen(false)} />
               <SidebarFooter />

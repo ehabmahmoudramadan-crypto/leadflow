@@ -5,12 +5,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
-import { ArrowRight, Loader2, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Loader2, Lock, Mail, PlayCircle } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { useDemo } from '@/lib/store';
 import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const DEMO_EMAIL = 'demo@leadflow.app';
+const DEMO_PASSWORD = 'clS*hXgHVkS3*^VKDcU#@Y2p';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -39,6 +42,17 @@ export default function LoginPage() {
       return;
     }
     toast.success('Reset link sent', { description: `Check ${email} for a link to set a new password.` });
+  };
+
+  const openDemo = async () => {
+    setBusy(true);
+    const { error } = await signIn(DEMO_EMAIL, DEMO_PASSWORD);
+    setBusy(false);
+    if (error) {
+      toast.error('Could not open the demo', { description: error });
+      return;
+    }
+    router.push('/');
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -142,6 +156,17 @@ export default function LoginPage() {
             </form>
           </TabsContent>
         </Tabs>
+
+        <div className="mt-5 flex items-center gap-3">
+          <span className="h-px flex-1 bg-slate-200" />
+          <span className="text-[11px] text-slate-400">or</span>
+          <span className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        <Button variant="outline" className="mt-5 w-full" onClick={openDemo} disabled={busy}>
+          <PlayCircle className="h-3.5 w-3.5" />
+          Open the demo workspace
+        </Button>
 
         <p className="mt-6 text-center text-[11px] text-slate-500">
           <Link href="/pricing" className="font-medium text-primary hover:underline">

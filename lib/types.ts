@@ -128,6 +128,7 @@ export interface CompanySettings {
   roundRobin: boolean;
   slaHours: number;
   stageLabels?: Record<string, string>;
+  demo?: boolean;
 }
 
 export interface Workspace {
