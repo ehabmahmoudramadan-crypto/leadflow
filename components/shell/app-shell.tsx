@@ -169,14 +169,7 @@ function WorkspaceCard() {
         {s.company.slice(0, 2).toUpperCase()}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          <p className="truncate text-[12px] font-medium text-navy-800">{s.company} workspace</p>
-          {s.demo && (
-            <span className="shrink-0 rounded border border-warning-100 bg-warning-50 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-warning-600">
-              Demo
-            </span>
-          )}
-        </div>
+        <p className="truncate text-[12px] font-medium text-navy-800">{s.company} workspace</p>
         <p className="truncate text-[10px] capitalize text-slate-500">
           {s.industry} · {s.size} people
         </p>
@@ -256,7 +249,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="hidden min-w-0 flex-1 sm:block">
             <GlobalSearch />
           </div>
-          <div className="flex flex-1 items-center justify-end gap-1 sm:flex-none">
+          <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
+            {state.settings.demo && (
+              <span
+                title="Sample data, not a real customer workspace"
+                className="rounded border border-warning-100 bg-warning-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning-600"
+              >
+                Demo
+              </span>
+            )}
             <AccountMenu />
           </div>
         </header>
