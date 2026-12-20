@@ -22,7 +22,7 @@ It runs on a real backend: Supabase Postgres with Auth and row-level security. T
 
 ## Pages
 
-`/login` sign in and create account · `/onboarding` first-run setup · `/` dashboard · `/leads` lead list with search, filters and CSV import/export · `/leads/detail` lead detail with the score breakdown, timeline and follow-ups · `/pipeline` kanban with drag between stages · `/tasks` · `/automation` · `/reports` · `/team` roles and audit log · `/integrations` · `/settings` · `/pricing` · `/reset-password`
+`/login` sign in and create account · `/onboarding` first-run setup · `/` dashboard · `/leads` lead list with search, filters and CSV import/export · `/leads/detail` lead detail with the score breakdown, timeline and follow-ups · `/pipeline` kanban with drag between stages · `/tasks` · `/automation` · `/reports` · `/team` roles and audit log · `/integrations` · `/settings` · `/pricing` · `/reset-password` · `/form` the public lead capture form
 
 ## Run it locally
 
@@ -57,6 +57,10 @@ It creates:
 - explicit `grant` statements: creating tables in the SQL editor does not grant access to the `authenticated` role, and without those grants every query fails with `permission denied for table ...` even though RLS is correct.
 
 Roles are `owner`, `admin`, `manager` and `agent`; write policies check the role where the product says they should.
+
+### Website form capture
+
+`supabase/website-form.sql` adds a public form key per organisation and an anon-callable `lf_public_lead()` function. A submission creates a real lead in that organisation's pipeline with source **website**, in the New Lead stage, assigned round-robin to the least loaded Sales Agent when auto-distribution is on. Each workspace's link is shown in Settings under Lead intake; the form itself is the public `/form?k=<key>` page and needs no account.
 
 ## Build and deploy
 
