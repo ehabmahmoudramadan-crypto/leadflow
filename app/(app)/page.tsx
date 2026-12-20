@@ -47,7 +47,7 @@ import { AddLeadDialog } from '@/components/leads/add-lead-dialog';
 const DAY = 86_400_000;
 
 export default function DashboardPage() {
-  const { state, scoreFor, stageLabel, profile, seedDemo } = useDemo();
+  const { state, scoreFor, stageLabel, profile } = useDemo();
   const loading = !useDemoReady();
 
   const metrics = React.useMemo(() => {
@@ -173,21 +173,11 @@ export default function DashboardPage() {
               <div>
                 <h2 className="text-[15px] font-semibold text-navy-800">Your workspace is ready. Let us put something in it.</h2>
                 <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-slate-500">
-                  Load a realistic demo pipeline to see how LeadFlow works, or add your first lead and start from a clean board. You can clear either at any time from Settings.
+                  Add your first lead to start the pipeline, or import a file from the Leads page.
                 </p>
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <Button
-                size="sm"
-                onClick={async () => {
-                  const { error, inserted } = await seedDemo();
-                  if (error) toast.error('Could not load the demo data', { description: error });
-                  else toast.success(`Loaded ${inserted} demo leads`, { description: 'Activities, tasks and audit entries came with them.' });
-                }}
-              >
-                Load demo data
-              </Button>
               <AddLeadDialog
                 trigger={
                   <Button size="sm" variant="outline">
